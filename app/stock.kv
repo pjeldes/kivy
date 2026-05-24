@@ -1,0 +1,136 @@
+#:kivy 2.1.0
+
+<IngresoScreen>:
+    name: "ingreso"
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.95, 1  # Fondo claro
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "Ingreso de Stock"
+            font_size: 24
+            color: 0.1, 0.1, 0.1, 1
+
+        # Combobox para seleccionar el nombre del producto (Spinner)
+        Spinner:
+            id: product_spinner
+            text: "Seleccione Producto"
+            values: ["Producto A", "Producto B", "Producto C"]
+            size_hint_y: None
+            height: "40dp"
+            background_color: 1, 1, 1, 1
+            color: 0.1, 0.1, 0.1, 1
+
+        TextInput:
+            id: quantity_input
+            hint_text: "Cantidad"
+            multiline: False
+            input_filter: "int"
+            background_color: 1, 1, 1, 1
+            foreground_color: 0.1, 0.1, 0.1, 1
+            cursor_color: 0.1, 0.1, 0.1, 1
+
+        Button:
+            text: "Ingresar"
+            size_hint_y: None
+            height: "40dp"
+            background_color: 0.4, 0.7, 0.9, 1
+            color: 1, 1, 1, 1
+            on_press: root.submit_form()
+
+        BoxLayout:
+            size_hint_y: None
+            height: "40dp"
+            spacing: 10
+
+            Button:
+                text: "Ver Stock"
+                background_color: 0.4, 0.7, 0.9, 1
+                color: 1, 1, 1, 1
+                on_press: app.root.current = "vista_stock"
+
+            Button:
+                text: "Abrir Cámara"
+                background_color: 0.4, 0.7, 0.9, 1
+                color: 1, 1, 1, 1
+                on_press: app.root.current = "camera"
+
+<VistaStockScreen>:
+    name: "vista_stock"
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.95, 1  # Fondo claro
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "Listado de Stock"
+            font_size: 24
+            color: 0.1, 0.1, 0.1, 1
+
+        RecycleView:
+            id: rv
+            viewclass: "Label"
+            RecycleBoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+
+        Button:
+            text: "Volver a Ingresar"
+            size_hint_y: None
+            height: "40dp"
+            background_color: 0.4, 0.7, 0.9, 1
+            color: 1, 1, 1, 1
+            on_press: app.root.current = "ingreso"
+
+<CameraScreen>:
+    name: "camera"
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.95, 1  # Fondo claro
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: "vertical"
+        padding: 10
+        spacing: 10
+
+        Camera:
+            id: camera
+            resolution: (640, 480)
+            play: True
+
+        Button:
+            text: "Capturar Fotografía"
+            size_hint_y: None
+            height: "40dp"
+            background_color: 0.4, 0.7, 0.9, 1
+            color: 1, 1, 1, 1
+            on_press: root.capture_photo()
+
+        Button:
+            text: "Volver a Ingresar"
+            size_hint_y: None
+            height: "40dp"
+            background_color: 0.4, 0.7, 0.9, 1
+            color: 1, 1, 1, 1
+            on_press: app.root.current = "ingreso"
+
+<StockScreenManager>:
+    IngresoScreen:
+    VistaStockScreen:
+    CameraScreen:
